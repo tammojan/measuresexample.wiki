@@ -14,3 +14,15 @@ The result is a dict with the RA (`m0`) and DEC (`m1`):
  'refer': 'J2000',
  'type': 'direction'}
 ```
+
+## Get Local Sidereal Time
+```
+from casacore.measures import measures
+dm = measures()
+dm.do_frame(dm.position('ITRF', '3826577.022720000m', '461022.995082000m', '5064892.814m'))
+last = dm.measure (dm.epoch('utc', '2017-05-08 14:08:43'), 'LAST')
+dm.get_value(last)
+```
+```
+[05:42:35]
+```
